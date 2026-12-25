@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Threat Intelligence Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <h1>🛡️ Cyber Threat Intelligence Dashboard</h1>
+    <p class="sub">Analyse IPs, URLs, domains and file hashes across
+      VirusTotal, AbuseIPDB and AlienVault OTX.</p>
+    {% if demo_mode %}
+    <p class="demo">⚠️ Demo mode: one or more API keys are not configured,
+      so those sources return sample data. See the README to add your keys.</p>
+    {% endif %}
+
+    <form id="analyse-form">
+      <input id="indicator" type="text" autocomplete="off"
+             placeholder="e.g. 8.8.8.8 · https://example.com · example.com · SHA-256 hash">
+      <button type="submit">Analyse</button>
+    </form>
+    <p class="examples">Try:
+      <a href="#" data-i="8.8.8.8">8.8.8.8</a> ·
+      <a href="#" data-i="example.com">example.com</a> ·
+      <a href="#" data-i="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855">empty-file SHA-256</a>
+    </p>
+
+    <section id="result" hidden>
+      <div class="risk">
+        <div id="score" class="score">–</div>
+        <div>
+          <h2 id="verdict"></h2>
+          <p id="meta"></p>
+          <ul id="explanation"></ul>
+          <button id="download" type="button">⬇ Download JSON report</button>
+        </div>
+      </div>
+      <div id="sources"></div>
+      <details><summary>Raw JSON</summary><pre id="raw"></pre></details>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
